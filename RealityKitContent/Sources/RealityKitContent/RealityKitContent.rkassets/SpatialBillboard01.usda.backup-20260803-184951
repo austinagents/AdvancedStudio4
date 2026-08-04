@@ -1,0 +1,77 @@
+#usda 1.0
+(
+    defaultPrim = "SpatialBillboard01"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "SpatialBillboard01"
+{
+    # Everything visually authored for the commercial lives here.
+    def Xform "Environment"
+    {
+    }
+
+    # Uploaded/processed product is injected here by Swift.
+    def Xform "ProductStage"
+    {
+    }
+
+    # Camera and product animation can target this transform.
+    def Xform "HeroTarget"
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    # Authored virtual-camera hierarchy.
+    def Xform "CameraRig"
+    {
+        def Camera "HeroCamera"
+        {
+            float focalLength = 50
+            float horizontalAperture = 20.955
+            float verticalAperture = 37.253333
+            float focusDistance = 8
+            float fStop = 2.8
+
+            double3 xformOp:translate = (0, 0, 8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    # All authored lighting belongs under this rig.
+    def Xform "LightingRig"
+    {
+        def DistantLight "KeyLight"
+        {
+            color3f color = (0.82, 0.88, 1.0)
+            float intensity = 700
+        }
+
+        def SphereLight "ProductKey"
+        {
+            color3f color = (1.0, 0.68, 0.35)
+            float intensity = 1500
+            float radius = 0.35
+
+            double3 xformOp:translate = (-2.5, 2.5, 4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def SphereLight "ProductRim"
+        {
+            color3f color = (0.35, 0.55, 1.0)
+            float intensity = 900
+            float radius = 0.25
+
+            double3 xformOp:translate = (2.5, 1.5, 2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    # Dust, debris, particles, procedural effects, etc.
+    def Xform "EffectRoot"
+    {
+    }
+}

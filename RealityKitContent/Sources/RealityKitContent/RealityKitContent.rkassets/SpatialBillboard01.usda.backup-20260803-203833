@@ -1,0 +1,48 @@
+#usda 1.0
+(
+    defaultPrim = "SpatialBillboard01"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "SpatialBillboard01"
+{
+    def Xform "Environment"
+    {
+    }
+
+    def Xform "ProductStage"
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "HeroTarget"
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "CameraRig"
+    {
+        def Camera "HeroCamera"
+        {
+            float focalLength = 48
+            float horizontalAperture = 20.955
+            float verticalAperture = 37.253333
+            float focusDistance = 8
+            float fStop = 2.8
+
+            double3 xformOp:translate = (0, 0, 8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "LightingRig"
+    {
+    }
+
+    def Xform "EffectRoot"
+    {
+    }
+}

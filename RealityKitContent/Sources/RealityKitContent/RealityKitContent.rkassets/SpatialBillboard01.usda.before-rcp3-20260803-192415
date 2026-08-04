@@ -1,0 +1,406 @@
+#usda 1.0
+(
+    defaultPrim = "SpatialBillboard01"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "SpatialBillboard01"
+{
+    def Scope "Materials"
+    {
+        def Material "NightGlass"
+        {
+            token outputs:surface.connect = </SpatialBillboard01/Materials/NightGlass/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.018, 0.028, 0.040)
+                float inputs:metallic = 0.72
+                float inputs:roughness = 0.16
+                token outputs:surface
+            }
+        }
+
+        def Material "BlackMetal"
+        {
+            token outputs:surface.connect = </SpatialBillboard01/Materials/BlackMetal/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.014, 0.016, 0.020)
+                float inputs:metallic = 0.93
+                float inputs:roughness = 0.18
+                token outputs:surface
+            }
+        }
+
+        def Material "DarkConcrete"
+        {
+            token outputs:surface.connect = </SpatialBillboard01/Materials/DarkConcrete/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.075, 0.073, 0.069)
+                float inputs:metallic = 0.02
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+
+        def Material "WarmGold"
+        {
+            token outputs:surface.connect = </SpatialBillboard01/Materials/WarmGold/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.62, 0.34, 0.075)
+                color3f inputs:emissiveColor = (1.0, 0.42, 0.055)
+                float inputs:metallic = 0.34
+                float inputs:roughness = 0.26
+                token outputs:surface
+            }
+        }
+
+        def Material "WindowLight"
+        {
+            token outputs:surface.connect = </SpatialBillboard01/Materials/WindowLight/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.55, 0.17)
+                color3f inputs:emissiveColor = (1.0, 0.55, 0.12)
+                float inputs:roughness = 0.40
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "Environment"
+    {
+        def Xform "HeroTower"
+        {
+            double3 xformOp:translate = (2.15, 0.2, -2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Cube "TowerMass" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </SpatialBillboard01/Materials/NightGlass>
+                double3 xformOp:scale = (2.9, 8.5, 0.72)
+                uniform token[] xformOpOrder = ["xformOp:scale"]
+            }
+
+            def Xform "FacadeGrid"
+            {
+                # Vertical façade mullions.
+                def Cube "V00" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (-2.55,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V01" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (-2.05,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V02" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (-1.55,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V03" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (-1.05,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V04" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (-0.55,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V05" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (-0.05,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V06" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (0.45,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V07" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (0.95,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V08" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (1.45,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V09" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (1.95,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+                def Cube "V10" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/BlackMetal>
+                    double3 xformOp:translate = (2.45,0,0.76)
+                    double3 xformOp:scale = (0.035,8.35,0.045)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+            # Large architectural billboard recess.
+            def Xform "BillboardArchitecture"
+            {
+                double3 xformOp:translate = (-0.38, 0.35, 0.92)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                def Cube "BackWall" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/WarmGold>
+                    double3 xformOp:scale = (1.92, 3.55, 0.055)
+                    uniform token[] xformOpOrder = ["xformOp:scale"]
+                }
+
+                def Cube "LeftWall" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/DarkConcrete>
+                    double3 xformOp:translate = (-2.04, 0, 0.52)
+                    double3 xformOp:scale = (0.16, 3.72, 0.64)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+
+                def Cube "RightWall" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/DarkConcrete>
+                    double3 xformOp:translate = (2.04, 0, 0.52)
+                    double3 xformOp:scale = (0.16, 3.72, 0.64)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+
+                def Cube "TopWall" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/DarkConcrete>
+                    double3 xformOp:translate = (0, 3.72, 0.52)
+                    double3 xformOp:scale = (2.20, 0.16, 0.64)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+
+                def Cube "BottomShelf" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/DarkConcrete>
+                    double3 xformOp:translate = (0, -3.72, 0.78)
+                    double3 xformOp:scale = (2.25, 0.18, 1.05)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+
+                # Thin emissive strips.
+                def Cube "LEDLeft" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/WindowLight>
+                    double3 xformOp:translate = (-1.82, 0, 0.67)
+                    double3 xformOp:scale = (0.025, 3.34, 0.03)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+
+                def Cube "LEDRight" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/WindowLight>
+                    double3 xformOp:translate = (1.82, 0, 0.67)
+                    double3 xformOp:scale = (0.025, 3.34, 0.03)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+
+                def Cube "LEDTop" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </SpatialBillboard01/Materials/WindowLight>
+                    double3 xformOp:translate = (0, 3.32, 0.67)
+                    double3 xformOp:scale = (1.82, 0.025, 0.03)
+                    uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+                }
+            }
+        }
+
+        # Distant skyline masses; deliberately secondary to hero tower.
+        def Xform "Skyline"
+        {
+            def Cube "Tower01" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </SpatialBillboard01/Materials/NightGlass>
+                double3 xformOp:translate = (-5.0,-1.6,-8.5)
+                double3 xformOp:scale = (0.65,3.8,0.65)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Tower02" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </SpatialBillboard01/Materials/NightGlass>
+                double3 xformOp:translate = (-3.65,-2.2,-9.8)
+                double3 xformOp:scale = (0.80,3.2,0.65)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Tower03" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </SpatialBillboard01/Materials/NightGlass>
+                double3 xformOp:translate = (-2.15,-1.2,-11.0)
+                double3 xformOp:scale = (0.95,4.6,0.75)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+            def Cube "Tower04" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </SpatialBillboard01/Materials/NightGlass>
+                double3 xformOp:translate = (-0.5,-2.5,-12.0)
+                double3 xformOp:scale = (0.80,3.0,0.65)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+
+    # Product position is authored relative to the billboard recess.
+    def Xform "ProductStage"
+    {
+        double3 xformOp:translate = (1.77, 0.35, -0.60)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "HeroTarget"
+    {
+        double3 xformOp:translate = (1.77, 0.35, -0.6)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "CameraRig"
+    {
+        def Camera "HeroCamera"
+        {
+            float focalLength = 46
+            float horizontalAperture = 20.955
+            float verticalAperture = 37.253333
+            float focusDistance = 11
+            float fStop = 3.2
+
+            double3 xformOp:translate = (-3.0, 0.70, 12.0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "LightingRig"
+    {
+        def DistantLight "ArchitecturalMoon"
+        {
+            color3f color = (0.52, 0.66, 1.0)
+            float intensity = 500
+            double3 xformOp:rotateXYZ = (-32, -28, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+
+        def SphereLight "BillboardGlow"
+        {
+            color3f color = (1.0, 0.42, 0.08)
+            float intensity = 5600
+            float radius = 0.75
+
+            double3 xformOp:translate = (1.55, 0.55, 0.75)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def SphereLight "ProductKey"
+        {
+            color3f color = (1.0, 0.72, 0.43)
+            float intensity = 2600
+            float radius = 0.42
+
+            double3 xformOp:translate = (-0.3, 2.6, 4.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def SphereLight "ProductRim"
+        {
+            color3f color = (0.28, 0.55, 1.0)
+            float intensity = 1700
+            float radius = 0.32
+
+            double3 xformOp:translate = (4.6, 2.2, 2.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "EffectRoot"
+    {
+    }
+}
